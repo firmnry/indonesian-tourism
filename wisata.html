@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempat Wisata Terbaik - Indonesian Tourism</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Indonesian <span>Tourism</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav id="navMenu" class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="kebudayaan.html">Kebudayaan</a>
+                <a href="wisata.html" class="active">Tempat Wisata</a>
+                <a href="hotel.html">Hotel Favorit</a>
+                <a href="transaksi.html" class="btn-nav">Transaksi</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Tempat Wisata Terbaik di Indonesia</h1>
+            <p>Destinasi ikonik pilihan wisatawan domestik dan mancanegara lengkap dengan informasi paket kunjungan.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid-3">
+                <!-- Wisata 1 -->
+                <div class="card">
+                    <div class="card-banner bg-nature">Papua Barat Daya</div>
+                    <div class="card-body">
+                        <h3>Kepulauan Raja Ampat</h3>
+                        <p class="meta-info">📍 Kab. Raja Ampat | 🕒 06.00 - 18.00 WIT</p>
+                        <p>Gugusan pulau karst ikonik Wayag dan Piaynemo dengan 75% spesies terumbu karang dunia. Ideal untuk diving, snorkeling, dan island hopping.</p>
+                        <div class="price-tag">Paket Wisata: <strong>Rp 2.500.000</strong> / orang</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('wisata', 'Paket Eksplorasi Raja Ampat', 2500000)">Pesan Paket Wisata</button>
+                    </div>
+                </div>
+
+                <!-- Wisata 2 -->
+                <div class="card">
+                    <div class="card-banner bg-culture">Jawa Tengah</div>
+                    <div class="card-body">
+                        <h3>Candi Borobudur</h3>
+                        <p class="meta-info">📍 Magelang | 🕒 06.30 - 17.00 WIB</p>
+                        <p>Candi Buddha terbesar di dunia dan Situs Warisan Dunia UNESCO dengan 2.672 panel relief dan 504 arca Buddha berlatar Pegunungan Menoreh.</p>
+                        <div class="price-tag">Paket Wisata: <strong>Rp 450.000</strong> / orang</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('wisata', 'Paket Tur Candi Borobudur', 450000)">Pesan Paket Wisata</button>
+                    </div>
+                </div>
+
+                <!-- Wisata 3 -->
+                <div class="card">
+                    <div class="card-banner bg-hotel">Jawa Timur</div>
+                    <div class="card-body">
+                        <h3>Taman Nasional Bromo Tengger</h3>
+                        <p class="meta-info">📍 Probolinggo - Malang | 🕒 24 Jam</p>
+                        <p>Pesona matahari terbit dari Penanjakan, lautan pasir berbisik, Bukit Teletubbies, dan pendakian kawah aktif Gunung Bromo menggunakan Jeep 4x4.</p>
+                        <div class="price-tag">Paket Wisata: <strong>Rp 650.000</strong> / orang</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('wisata', 'Paket Sunrise Gunung Bromo', 650000)">Pesan Paket Wisata</button>
+                    </div>
+                </div>
+
+                <!-- Wisata 4 -->
+                <div class="card">
+                    <div class="card-banner bg-nature">Nusa Tenggara Timur</div>
+                    <div class="card-body">
+                        <h3>Labuan Bajo & Pulau Komodo</h3>
+                        <p class="meta-info">📍 Manggarai Barat | 🕒 07.00 - 17.00 WITA</p>
+                        <p>Habitat asli kadal purba Komodo, panorama tiga teluk Pulau Padar, pasir merah muda di Pink Beach, serta pelayaran kapal Phinisi.</p>
+                        <div class="price-tag">Paket Wisata: <strong>Rp 1.850.000</strong> / orang</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('wisata', 'Paket Sailing Labuan Bajo & Komodo', 1850000)">Pesan Paket Wisata</button>
+                    </div>
+                </div>
+
+                <!-- Wisata 5 -->
+                <div class="card">
+                    <div class="card-banner bg-culture">Sumatera Utara</div>
+                    <div class="card-body">
+                        <h3>Danau Toba & Pulau Samosir</h3>
+                        <p class="meta-info">📍 Parapat - Samosir | 🕒 24 Jam</p>
+                        <p>Danau vulkanik terbesar di dunia dengan Pulau Samosir di tengahnya, Desa Adat Tomok, pertunjukan Tari Sigale-gale, dan panorama Bukit Holbung.</p>
+                        <div class="price-tag">Paket Wisata: <strong>Rp 750.000</strong> / orang</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('wisata', 'Paket Wisata Danau Toba & Samosir', 750000)">Pesan Paket Wisata</button>
+                    </div>
+                </div>
+
+                <!-- Wisata 6 -->
+                <div class="card">
+                    <div class="card-banner bg-hotel">Bali</div>
+                    <div class="card-body">
+                        <h3>Ubud & Pura Tanah Lot</h3>
+                        <p class="meta-info">📍 Gianyar & Tabanan | 🕒 07.00 - 19.00 WITA</p>
+                        <p>Kombinasi wisata alam terasering sawah Tegalalang, Hutan Kera Ubud, seni lukis tradisional, serta panorama matahari terbenam di Pura Tanah Lot.</p>
+                        <div class="price-tag">Paket Wisata: <strong>Rp 550.000</strong> / orang</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('wisata', 'Paket Budaya Ubud & Tanah Lot', 550000)">Pesan Paket Wisata</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Indonesian Tourism - Tempat Wisata Terbaik.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

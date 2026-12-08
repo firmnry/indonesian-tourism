@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Hotel Favorit - Indonesian Tourism</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Indonesian <span>Tourism</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav id="navMenu" class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="kebudayaan.html">Kebudayaan</a>
+                <a href="wisata.html">Tempat Wisata</a>
+                <a href="hotel.html" class="active">Hotel Favorit</a>
+                <a href="transaksi.html" class="btn-nav">Transaksi</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Daftar Hotel & Resort Favorit</h1>
+            <p>Informasi lengkap fasilitas, harga per malam, alamat, dan ketentuan menginap bagi wisatawan.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid-2">
+                <!-- Hotel 1 -->
+                <div class="card hotel-card">
+                    <div class="card-banner bg-hotel">⭐⭐⭐⭐⭐ • Nusa Dua, Bali</div>
+                    <div class="card-body">
+                        <h3>The Apurva Kempinski Bali</h3>
+                        <p><strong>Alamat:</strong> Jl. Raya Nusa Dua Selatan, Sawangan, Nusa Dua, Kabupaten Badung, Bali 80361</p>
+                        <p><strong>Fasilitas Lengkap:</strong> Kolam renang infinity 60 meter, Restoran akuarium bawah laut (Koral), Apurva Spa, Pusat kebugaran, Wi-Fi kecepatan tinggi, Kids Club, dan akses pantai privat.</p>
+                        <p><strong>Informasi Penting:</strong> Check-in pukul 15.00 WITA | Check-out pukul 12.00 WITA | Gratis pembatalan hingga 48 jam sebelum kedatangan | Termasuk sarapan prasmanan untuk 2 orang.</p>
+                        <div class="price-tag">Harga: <strong>Rp 4.500.000</strong> / malam (Grand Deluxe Room)</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('hotel', 'The Apurva Kempinski Bali', 4500000)">Booking Hotel Ini</button>
+                    </div>
+                </div>
+
+                <!-- Hotel 2 -->
+                <div class="card hotel-card">
+                    <div class="card-banner bg-culture">⭐⭐⭐⭐⭐ • Magelang, Jawa Tengah</div>
+                    <div class="card-body">
+                        <h3>Amanjiwo Resort Borobudur</h3>
+                        <p><strong>Alamat:</strong> Ds. Majaksingi, Kec. Borobudur, Kabupaten Magelang, Jawa Tengah 56553</p>
+                        <p><strong>Fasilitas Lengkap:</strong> Suite menghadap langsung Candi Borobudur, Kolam renang batu hijau 40 meter, Layanan antar-jemput bandara YIA, Perpustakaan budaya, Lapangan tenis, dan tur privat candi.</p>
+                        <p><strong>Informasi Penting:</strong> Check-in pukul 14.00 WIB | Check-out pukul 12.00 WIB | Termasuk teh sore tradisional & sarapan harian | Area bebas asap rokok.</p>
+                        <div class="price-tag">Harga: <strong>Rp 6.200.000</strong> / malam (Garden Suite)</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('hotel', 'Amanjiwo Resort Borobudur', 6200000)">Booking Hotel Ini</button>
+                    </div>
+                </div>
+
+                <!-- Hotel 3 -->
+                <div class="card hotel-card">
+                    <div class="card-banner bg-nature">⭐⭐⭐⭐⭐ • Labuan Bajo, NTT</div>
+                    <div class="card-body">
+                        <h3>Plataran Komodo Resort & Spa</h3>
+                        <p><strong>Alamat:</strong> Pantai Waecicu, Labuan Bajo, Kec. Komodo, Kabupaten Manggarai Barat, NTT 86554</p>
+                        <p><strong>Fasilitas Lengkap:</strong> Vila tepi pantai privat, Dermaga pribadi (Private Jetty) untuk kapal Phinisi, Padma Spa, Restoran Xanadu, Kano & peralatan snorkeling gratis.</p>
+                        <p><strong>Informasi Penting:</strong> Check-in pukul 14.00 WITA | Check-out pukul 12.00 WITA | Tersedia layanan penjemputan dari Bandara Komodo (15 menit).</p>
+                        <div class="price-tag">Harga: <strong>Rp 3.800.000</strong> / malam (Deluxe Beachfront Villa)</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('hotel', 'Plataran Komodo Resort & Spa', 3800000)">Booking Hotel Ini</button>
+                    </div>
+                </div>
+
+                <!-- Hotel 4 -->
+                <div class="card hotel-card">
+                    <div class="card-banner bg-hotel">⭐⭐⭐⭐⭐ • Yogyakarta</div>
+                    <div class="card-body">
+                        <h3>Hotel Tentrem Yogyakarta</h3>
+                        <p><strong>Alamat:</strong> Jl. P. Mangkubumi No. 72A, Cokrodiningratan, Kec. Jetis, Kota Yogyakarta, DIY 55233</p>
+                        <p><strong>Fasilitas Lengkap:</strong> Kolam renang outdoor luas, Gaharu Spa & Fitness, Kayumanis Coffee Shop, Galeri seni batik, Ruang pertemuan, serta parkir valet gratis.</p>
+                        <p><strong>Informasi Penting:</strong> Check-in pukul 14.00 WIB | Check-out pukul 12.00 WIB | Lokasi strategis 10 menit dari kawasan Malioboro & Stasiun Tugu.</p>
+                        <div class="price-tag">Harga: <strong>Rp 1.950.000</strong> / malam (Deluxe Room)</div>
+                        <button class="btn btn-primary full-width" onclick="pilihTransaksiOtomatis('hotel', 'Hotel Tentrem Yogyakarta', 1950000)">Booking Hotel Ini</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Indonesian Tourism - Daftar Hotel Favorit.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

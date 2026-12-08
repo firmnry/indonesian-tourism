@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi & Pemesanan - Indonesian Tourism</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Indonesian <span>Tourism</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav id="navMenu" class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="kebudayaan.html">Kebudayaan</a>
+                <a href="wisata.html">Tempat Wisata</a>
+                <a href="hotel.html">Hotel Favorit</a>
+                <a href="transaksi.html" class="btn-nav active">Transaksi</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Transaksi & Reservasi Wisatawan</h1>
+            <p>Lakukan pemesanan paket wisata maupun reservasi hotel favorit Anda secara instan.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container transaksi-grid">
+            <!-- Form Pemesanan -->
+            <div class="card form-card">
+                <h2>Formulir Pemesanan</h2>
+                <form id="formTransaksi" onsubmit="prosesTransaksi(event)">
+                    <div class="form-group">
+                        <label for="namaPemesan">Nama Lengkap Wisatawan *</label>
+                        <input type="text" id="namaPemesan" placeholder="Contoh: Firman Adi Saputra" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emailPemesan">Alamat Email *</label>
+                            <input type="email" id="emailPemesan" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teleponPemesan">Nomor Telepon / WhatsApp *</label>
+                            <input type="tel" id="teleponPemesan" placeholder="081234567890" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jenisLayanan">Jenis Transaksi *</label>
+                            <select id="jenisLayanan" onchange="updatePilihanItem()">
+                                <option value="wisata">Paket Tempat Wisata</option>
+                                <option value="hotel">Reservasi Hotel Favorit</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggalKunjungan">Tanggal Kunjungan / Check-in *</label>
+                            <input type="date" id="tanggalKunjungan" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pilihanItem">Pilih Destinasi Wisata / Hotel *</label>
+                        <select id="pilihanItem" onchange="hitungTotal()"></select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jumlahUnit" id="labelJumlah">Jumlah Wisatawan (Orang) *</label>
+                            <input type="number" id="jumlahUnit" min="1" value="1" oninput="hitungTotal()" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="metodeBayar">Metode Pembayaran *</label>
+                            <select id="metodeBayar" required>
+                                <option value="Transfer Virtual Account (BCA/Mandiri/BNI)">Transfer Virtual Account (BCA/Mandiri/BNI)</option>
+                                <option value="QRIS / E-Wallet (GoPay/OVO/Dana/ShopeePay)">QRIS / E-Wallet (GoPay/OVO/Dana/ShopeePay)</option>
+                                <option value="Kartu Kredit / Debit Internasional">Kartu Kredit / Debit Internasional</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Layanan Tambahan (Opsional)</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" class="addon-check" value="350000" onchange="hitungTotal()"> Pemandu Wisata Profesional (+Rp 350.000)</label>
+                            <label><input type="checkbox" class="addon-check" value="500000" onchange="hitungTotal()"> Antar-Jemput Bandara Privat (+Rp 500.000)</label>
+                            <label><input type="checkbox" class="addon-check" value="100000" onchange="hitungTotal()"> Asuransi Perjalanan Wisatawan (+Rp 100.000)</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kodePromo">Kode Promo (Ketik: <strong>INDONESIA2026</strong> untuk diskon 10%)</label>
+                        <input type="text" id="kodePromo" placeholder="Masukkan kode promo..." oninput="hitungTotal()">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary full-width">Proses & Konfirmasi Transaksi</button>
+                </form>
+            </div>
+
+            <!-- Ringkasan Biaya & Bukti Transaksi -->
+            <div>
+                <div class="card summary-card">
+                    <h3>Rincian Pembayaran Real-Time</h3>
+                    <div class="summary-row">
+                        <span>Harga Satuan:</span>
+                        <strong id="tampilHargaSatuan">Rp 0</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Kuantitas:</span>
+                        <strong id="tampilKuantitas">1</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Layanan Tambahan:</span>
+                        <strong id="tampilAddon">Rp 0</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <strong id="tampilSubtotal">Rp 0</strong>
+                    </div>
+                    <div class="summary-row discount-text">
+                        <span>Diskon Promo (10%):</span>
+                        <strong id="tampilDiskon">- Rp 0</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Pajak & Layanan (11%):</span>
+                        <strong id="tampilPajak">Rp 0</strong>
+                    </div>
+                    <hr>
+                    <div class="summary-total">
+                        <span>Total Bayar:</span>
+                        <strong id="tampilTotalAkhir">Rp 0</strong>
+                    </div>
+                </div>
+
+                <!-- E-Ticket / Struk Bukti Transaksi (Muncul setelah submit) -->
+                <div id="hasilTransaksi" class="card receipt-card hidden">
+                    <div class="receipt-badge">TRANSAKSI BERHASIL</div>
+                    <h3>E-Ticket & Bukti Pembayaran</h3>
+                    <div id="detailStruk"></div>
+                    <button class="btn btn-outline full-width" onclick="window.print()">Cetak / Simpan PDF</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabel Riwayat Transaksi (LocalStorage) -->
+        <div class="container history-section">
+            <div class="history-header">
+                <h3>Riwayat Transaksi Tersimpan</h3>
+                <button class="btn btn-danger-sm" onclick="hapusRiwayat()">Hapus Riwayat</button>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Kode Booking</th>
+                            <th>Nama Wisatawan</th>
+                            <th>Pesanan</th>
+                            <th>Tanggal</th>
+                            <th>Total Bayar</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelRiwayatBody">
+                        <tr>
+                            <td colspan="6" class="text-center">Belum ada data transaksi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Indonesian Tourism - Sistem Transaksi Wisatawan.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

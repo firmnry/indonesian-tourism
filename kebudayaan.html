@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebudayaan Indonesia - Indonesian Tourism</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Indonesian <span>Tourism</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav id="navMenu" class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="kebudayaan.html" class="active">Kebudayaan</a>
+                <a href="wisata.html">Tempat Wisata</a>
+                <a href="hotel.html">Hotel Favorit</a>
+                <a href="transaksi.html" class="btn-nav">Transaksi</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Kebudayaan & Keistimewaan Etnik Indonesia</h1>
+            <p>Warisan seni tari, upacara adat, dan tradisi turun-temurun yang menjadi identitas bangsa.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <!-- Filter Kategori Budaya dengan JavaScript -->
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterBudaya('semua', this)">Semua Kategori</button>
+                <button class="filter-btn" onclick="filterBudaya('tarian', this)">Tarian Tradisional</button>
+                <button class="filter-btn" onclick="filterBudaya('upacara', this)">Upacara Adat</button>
+                <button class="filter-btn" onclick="filterBudaya('tradisi', this)">Tradisi Etnik</button>
+            </div>
+
+            <div class="grid-3" id="daftarBudaya">
+                <!-- Tarian 1 -->
+                <article class="card budaya-item" data-kategori="tarian">
+                    <div class="card-banner bg-culture">Tarian Tradisional • Bali</div>
+                    <div class="card-body">
+                        <h3>Tari Kecak Uluwatu</h3>
+                        <p><strong>Keistimewaan Etnik:</strong> Tarian drama musikal tanpa alat musik modern yang mengandalkan paduan suara puluhan penari pria yang menyerukan <em>"cak-cak-cak"</em> secara ritmis sambil melingkari api unggun.</p>
+                        <p><strong>Makna Budaya:</strong> Mengisahkan epik Ramayana saat pasukan kera membantu Rama melawan Rahwana, melambangkan gotong royong dan spiritualitas masyarakat Bali.</p>
+                    </div>
+                </article>
+
+                <!-- Tarian 2 -->
+                <article class="card budaya-item" data-kategori="tarian">
+                    <div class="card-banner bg-culture">Tarian Tradisional • Aceh</div>
+                    <div class="card-body">
+                        <h3>Tari Saman Gayo</h3>
+                        <p><strong>Keistimewaan Etnik:</strong> Dikenal sebagai "Tarian Seribu Tangan" yang diakui UNESCO. Penari duduk berbanjar rapat dan melakukan gerakan tepuk dada, paha, dan jentikan jari dengan kecepatan tinggi serta kekompakan presisi.</p>
+                        <p><strong>Makna Budaya:</strong> Media dakwah, pendidikan moral, kekompakan, dan kepahlawanan masyarakat suku Gayo.</p>
+                    </div>
+                </article>
+
+                <!-- Tarian 3 -->
+                <article class="card budaya-item" data-kategori="tarian">
+                    <div class="card-banner bg-culture">Tarian Tradisional • Sumatera Barat</div>
+                    <div class="card-body">
+                        <h3>Tari Piring Minangkabau</h3>
+                        <p><strong>Keistimewaan Etnik:</strong> Penari mengayunkan piring porselen di telapak tangan secara cepat dan akrobatik tanpa terjatuh, bahkan diakhiri dengan menari di atas pecahan kaca piring.</p>
+                        <p><strong>Makna Budaya:</strong> Ungkapan rasa syukur masyarakat Minangkabau kepada Tuhan atas hasil panen yang melimpah.</p>
+                    </div>
+                </article>
+
+                <!-- Upacara 1 -->
+                <article class="card budaya-item" data-kategori="upacara">
+                    <div class="card-banner bg-nature">Upacara Adat • Tana Toraja</div>
+                    <div class="card-body">
+                        <h3>Upacara Rambu Solo'</h3>
+                        <p><strong>Keistimewaan Etnik:</strong> Upacara pemakaman adat suku Toraja di Sulawesi Selatan yang berlangsung berhari-hari dengan prosesi penyembelihan kerbau belang (Tedong Bonga), tarian Ma'badong, dan pengantaran jenazah ke tebing batu (Londa).</p>
+                        <p><strong>Makna Budaya:</strong> Penghormatan terakhir untuk mengantarkan arwah leluhur menuju alam keabadian (<em>Puya</em>).</p>
+                    </div>
+                </article>
+
+                <!-- Upacara 2 -->
+                <article class="card budaya-item" data-kategori="upacara">
+                    <div class="card-banner bg-nature">Upacara Adat • Bali</div>
+                    <div class="card-body">
+                        <h3>Upacara Ngaben</h3>
+                        <p><strong>Keistimewaan Etnik:</strong> Ritual kremasi umat Hindu di Bali menggunakan menara pengusung jenazah (<em>Bade</em>) dan patung lembu (<em>Lembu</em>) yang diarak meriah menuju tempat pembakaran sebelum abu dilarung ke laut.</p>
+                        <p><strong>Makna Budaya:</strong> Menyucikan roh leluhur dan mengembalikan unsur Panca Maha Bhuta ke alam semesta.</p>
+                    </div>
+                </article>
+
+                <!-- Upacara 3 -->
+                <article class="card budaya-item" data-kategori="upacara">
+                    <div class="card-banner bg-nature">Upacara Adat • Yogyakarta</div>
+                    <div class="card-body">
+                        <h3>Upacara Sekaten & Grebeg</h3>
+                        <p><strong>Keistimewaan Etnik:</strong> Rangkaian tradisi Keraton Yogyakarta berupa penabuhan gamelan pusaka Kyai Gunturmadu dan arak-arakan Gunungan hasil bumi dari Keraton menuju Masjid Gedhe Kauman.</p>
+                        <p><strong>Makna Budaya:</strong> Peringatan Maulid Nabi Muhammad SAW serta simbol sedekah raja kepada rakyatnya.</p>
+                    </div>
+                </article>
+
+                <!-- Tradisi 1 -->
+                <article class="card budaya-item" data-kategori="tradisi">
+                    <div class="card-banner bg-hotel">Tradisi Etnik • Nias</div>
+                    <div class="card-body">
+                        <h3>Lompat Batu (Fahombo)</h3>
+                        <p><strong>Keistimewaan Etnik:</strong> Pemuda suku Nias di Desa Bawomataluo melompati susunan batu piramida setinggi lebih dari 2 meter tanpa menyentuh permukaan batu.</p>
+                        <p><strong>Makna Budaya:</strong> Ujian kedewasaan fisik dan mental seorang pemuda sebelum diakui sebagai prajurit adat.</p>
+                    </div>
+                </article>
+
+                <!-- Tradisi 2 -->
+                <article class="card budaya-item" data-kategori="tradisi">
+                    <div class="card-banner bg-hotel">Tradisi Etnik • Papua</div>
+                    <div class="card-body">
+                        <h3>Tradisi Bakar Batu (Barapen)</h3>
+                        <p><strong>Keistimewaan Etnik:</strong> Metode memasak bersama masyarakat Pegunungan Tengah Papua menggunakan batu-batu sungai yang dibakar hingga membara, lalu ditumpuk bersama daun pisang, umbi-umbian, dan daging di dalam lubang tanah.</p>
+                        <p><strong>Makna Budaya:</strong> Simbol perdamaian, solidaritas sosial, dan rasa syukur antar-suku.</p>
+                    </div>
+                </article>
+
+                <!-- Tradisi 3 -->
+                <article class="card budaya-item" data-kategori="tradisi">
+                    <div class="card-banner bg-hotel">Tradisi Etnik • Madura</div>
+                    <div class="card-body">
+                        <h3>Karapan Sapi Madura</h3>
+                        <p><strong>Keistimewaan Etnik:</strong> Perlombaan pacu sepasang sapi yang menarik kereta kayu kecil (<em>kaleles</em>) dengan joki berdiri di atasnya melintasi lintasan sepanjang 100 meter.</p>
+                        <p><strong>Makna Budaya:</strong> Pesta rakyat pasca-panen yang menjunjung tinggi harga diri, ketangkasan, dan perawatan ternak.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Indonesian Tourism - Kebudayaan Nusantara.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
